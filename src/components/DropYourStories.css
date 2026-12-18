@@ -1,0 +1,57 @@
+.stories-section {
+  padding: 80px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.story-card {
+  padding: 50px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.story-icon {
+  font-size: 4rem;
+  margin-bottom: 24px;
+}
+
+.story-card h3 {
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+}
+
+.story-card p {
+  color: var(--text-dim);
+  margin-bottom: 30px;
+}
+
+.story-btn {
+  background: transparent;
+  border: 1px solid var(--accent-blue);
+  color: var(--accent-blue);
+  padding: 12px 32px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.story-btn:hover {
+  background: var(--accent-blue);
+  color: white;
+  box-shadow: 0 0 15px var(--accent-blue-glow);
+}
+
+@media (max-width: 768px) {
+  .stories-grid {
+    grid-template-columns: 1fr;
+  }
+}

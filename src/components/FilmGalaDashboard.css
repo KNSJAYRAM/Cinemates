@@ -1,0 +1,1437 @@
+/* FilmGala Profile Dashboard */
+
+.fgd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fgdFadeIn 0.3s ease;
+}
+
+@keyframes fgdFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.fgd-panel {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  max-height: 88vh;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0a0a0a;
+  border: 1px solid rgba(249, 146, 28, 0.2);
+  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255,255,255,0.03);
+  animation: fgdSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fgdSlide {
+  from { opacity: 0; transform: scale(0.93) translateY(20px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+/* ── Sidebar ── */
+.fgd-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: #0e0e0e;
+  border-right: 1px solid rgba(249, 146, 28, 0.1);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.2rem 1.5rem;
+}
+
+.fgd-avatar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.fgd-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f9921c 0%, #cc6600 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.8rem;
+  border: 3px solid rgba(249, 146, 28, 0.3);
+  box-shadow: 0 0 25px rgba(249, 146, 28, 0.25);
+  overflow: hidden;
+}
+
+.fgd-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fgd-user-name {
+  font-family: "Playfair Display", serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.2rem;
+}
+
+.fgd-user-email {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.35);
+  margin: 0 0 0.5rem;
+  word-break: break-all;
+}
+
+.fgd-admin-badge {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: rgba(249, 146, 28, 0.15);
+  border: 1px solid rgba(249, 146, 28, 0.4);
+  color: #f9921c;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+}
+
+/* Nav */
+.fgd-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.fgd-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.45);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: left;
+  letter-spacing: 0.5px;
+}
+
+.fgd-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.fgd-nav-btn.active {
+  background: rgba(249, 146, 28, 0.12);
+  color: #f9921c;
+  border: 1px solid rgba(249, 146, 28, 0.2);
+}
+
+.fgd-nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Logout */
+.fgd-logout-btn {
+  margin-top: 1rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid rgba(255, 70, 70, 0.2);
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(255, 100, 100, 0.7);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.fgd-logout-btn:hover {
+  background: rgba(255, 70, 70, 0.08);
+  border-color: rgba(255, 70, 70, 0.5);
+  color: #ff6b6b;
+}
+
+/* ── Main panel ── */
+.fgd-main {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(249, 146, 28, 0.3) transparent;
+}
+
+.fgd-main::-webkit-scrollbar {
+  width: 4px;
+}
+
+.fgd-main::-webkit-scrollbar-thumb {
+  background: rgba(249, 146, 28, 0.3);
+  border-radius: 2px;
+}
+
+/* Close */
+.fgd-close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.fgd-close:hover {
+  background: rgba(249, 146, 28, 0.15);
+  border-color: #f9921c;
+  color: #f9921c;
+  transform: rotate(90deg);
+}
+
+/* Section */
+.fgd-section {
+  padding: 2.4rem 2.4rem 3rem;
+}
+
+.fgd-section-label {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #f9921c;
+  margin: 0 0 0.5rem;
+}
+
+.fgd-section-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.4rem;
+  line-height: 1.15;
+}
+
+.fgd-section-sub {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 0 0 2rem;
+  line-height: 1.6;
+}
+
+/* Stats */
+.fgd-stats {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.fgd-stat-card {
+  flex: 1;
+  min-width: 100px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 1.4rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+  transition: border-color 0.3s ease;
+}
+
+.fgd-stat-card:hover {
+  border-color: rgba(249, 146, 28, 0.25);
+}
+
+.fgd-stat-icon {
+  font-size: 1.4rem;
+}
+
+.fgd-stat-val {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #f9921c;
+  line-height: 1;
+}
+
+.fgd-stat-lbl {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Platform pills */
+.fgd-platform-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.fgd-pill {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.5px;
+}
+
+.fgd-pill-sep {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 1rem;
+}
+
+.fgd-platform-note {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.35);
+  line-height: 1.6;
+  margin: 0 0 1.8rem;
+}
+
+.fgd-cta-btn {
+  padding: 0.75rem 1.8rem;
+  background: transparent;
+  border: 1px solid rgba(249, 146, 28, 0.4);
+  border-radius: 50px;
+  color: #f9921c;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.fgd-cta-btn:hover {
+  background: rgba(249, 146, 28, 0.1);
+  border-color: #f9921c;
+  transform: translateX(4px);
+}
+
+/* Registrations list */
+.fgd-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 4rem 2rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.85rem;
+}
+
+.fgd-spin {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border: 2px solid rgba(249, 146, 28, 0.2);
+  border-top-color: #f9921c;
+  border-radius: 50%;
+  animation: fgdSpin 0.8s linear infinite;
+}
+
+@keyframes fgdSpin {
+  to { transform: rotate(360deg); }
+}
+
+.fgd-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.fgd-empty-icon {
+  font-size: 3rem;
+  opacity: 0.4;
+}
+
+.fgd-empty p {
+  font-family: "Playfair Display", serif;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+}
+
+.fgd-empty span {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.fgd-reg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.fgd-reg-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  transition: border-color 0.25s ease;
+}
+
+.fgd-reg-card:hover {
+  border-color: rgba(249, 146, 28, 0.2);
+}
+
+.fgd-reg-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.fgd-reg-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fgd-reg-category {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #f9921c;
+}
+
+.fgd-reg-name {
+  font-family: "Playfair Display", serif;
+  font-size: 1rem;
+  color: #fff;
+  margin: 0.2rem 0 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fgd-reg-meta {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.35);
+  margin: 0;
+}
+
+.fgd-cancel-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 70, 70, 0.08);
+  border: 1px solid rgba(255, 70, 70, 0.2);
+  color: rgba(255, 100, 100, 0.6);
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.fgd-cancel-btn:hover {
+  background: rgba(255, 70, 70, 0.15);
+  border-color: rgba(255, 70, 70, 0.5);
+  color: #ff6b6b;
+}
+
+/* Settings */
+.fgd-settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.fgd-settings-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 1.6rem;
+}
+
+.fgd-settings-heading {
+  font-family: "Playfair Display", serif;
+  font-size: 1.1rem;
+  color: #fff;
+  margin: 0 0 1.2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(249, 146, 28, 0.15);
+}
+
+.fgd-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fgd-field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.fgd-field-row label {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.fgd-field-note {
+  font-size: 0.58rem;
+  color: rgba(255, 255, 255, 0.2);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.fgd-field-row input {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.fgd-field-row input:focus {
+  border-color: rgba(249, 146, 28, 0.5);
+}
+
+.fgd-field-row input:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.fgd-save-btn {
+  padding: 0.75rem 1.2rem;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #555, #333);
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-top: 0.4rem;
+}
+
+.fgd-save-btn:hover:not(:disabled) {
+  filter: brightness(1.2);
+  transform: translateY(-1px);
+}
+
+.fgd-save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .fgd-panel {
+    flex-direction: column;
+    max-height: 92vh;
+  }
+
+  .fgd-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(249, 146, 28, 0.1);
+    padding: 1.2rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .fgd-avatar-wrap {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
+  .fgd-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .fgd-nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .fgd-nav-btn {
+    white-space: nowrap;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.72rem;
+  }
+
+  .fgd-logout-btn {
+    margin-top: 0;
+    white-space: nowrap;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.7rem;
+  }
+
+  .fgd-section {
+    padding: 1.5rem;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   ADMIN PANEL — FilmGala gold/black design
+══════════════════════════════════════════════ */
+
+/* Widen the panel when admin needs table space */
+.fgd-panel.fgd-admin-mode {
+  max-width: 1100px;
+}
+
+/* ── Wrapper ── */
+.fga-admin {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* ── Sub-tab nav ── */
+.fga-admin-subnav {
+  display: flex;
+  gap: 0.3rem;
+  padding: 1.2rem 2rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+
+.fga-admin-subtab {
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.35);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  border-radius: 6px 6px 0 0;
+}
+
+.fga-admin-subtab:hover {
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.fga-admin-subtab.active {
+  color: #f9921c;
+  border-bottom-color: #f9921c;
+  background: rgba(249, 146, 28, 0.06);
+}
+
+/* ── Body (scrollable content) ── */
+.fga-admin-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.6rem 2rem 3rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(249, 146, 28, 0.25) transparent;
+}
+
+.fga-admin-body::-webkit-scrollbar { width: 3px; }
+.fga-admin-body::-webkit-scrollbar-thumb {
+  background: rgba(249, 146, 28, 0.25);
+  border-radius: 2px;
+}
+
+/* ── Overview stats grid ── */
+.fga-admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.fga-admin-stat-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 1.4rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  transition: border-color 0.3s ease;
+}
+
+.fga-admin-stat-card:hover {
+  border-color: rgba(249, 146, 28, 0.3);
+}
+
+.fga-admin-stat-val {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.fga-admin-stat-lbl {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ── Section heading ── */
+.fga-admin-section-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(249, 146, 28, 0.15);
+}
+
+/* ── Recent events (overview) ── */
+.fga-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.fga-recent-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.fga-recent-item:hover {
+  border-color: rgba(249, 146, 28, 0.15);
+}
+
+.fga-recent-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.fga-recent-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fga-recent-name {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fga-recent-meta {
+  display: block;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.3);
+  margin-top: 2px;
+}
+
+/* ── Toolbar (search + filters) ── */
+.fga-admin-toolbar {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.fga-admin-search {
+  flex: 1;
+  min-width: 160px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.8rem;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.fga-admin-search:focus {
+  border-color: rgba(249, 146, 28, 0.5);
+}
+
+.fga-admin-search::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.fga-admin-filter {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.75rem;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.fga-admin-filter:focus {
+  border-color: rgba(249, 146, 28, 0.4);
+}
+
+.fga-admin-filter option {
+  background: #111;
+  color: #fff;
+}
+
+.fga-admin-create-btn {
+  padding: 0.6rem 1.1rem;
+  background: linear-gradient(135deg, #f9921c, #cc6600);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 15px rgba(249, 146, 28, 0.25);
+}
+
+.fga-admin-create-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(249, 146, 28, 0.4);
+}
+
+/* ── Create / Edit form ── */
+.fga-admin-form {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(249, 146, 28, 0.2);
+  border-radius: 14px;
+  padding: 1.4rem;
+  margin-bottom: 1.6rem;
+  animation: fgdSlide 0.3s ease;
+}
+
+.fga-admin-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+
+.fga-admin-form-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1.05rem;
+  color: #f9921c;
+  margin: 0;
+}
+
+.fga-admin-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.fga-admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.fga-field-full {
+  grid-column: 1 / -1;
+}
+
+.fga-admin-field label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.fga-admin-field input,
+.fga-admin-field select,
+.fga-admin-field textarea {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 0.25s ease;
+  resize: vertical;
+}
+
+.fga-admin-field input:focus,
+.fga-admin-field select:focus,
+.fga-admin-field textarea:focus {
+  border-color: rgba(249, 146, 28, 0.5);
+  box-shadow: 0 0 0 2px rgba(249, 146, 28, 0.08);
+}
+
+.fga-admin-field select option {
+  background: #111;
+  color: #fff;
+}
+
+.fga-admin-field input::placeholder,
+.fga-admin-field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.18);
+}
+
+.fga-img-preview {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(249, 146, 28, 0.2);
+}
+
+.fga-admin-form-actions {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.fga-admin-save-btn {
+  padding: 0.7rem 1.6rem;
+  background: linear-gradient(135deg, #f9921c, #cc6600);
+  border: none;
+  border-radius: 50px;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 20px rgba(249, 146, 28, 0.3);
+}
+
+.fga-admin-save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(249, 146, 28, 0.45);
+}
+
+.fga-admin-cancel-btn {
+  padding: 0.7rem 1.1rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  color: rgba(255, 255, 255, 0.45);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.fga-admin-cancel-btn:hover {
+  border-color: rgba(255, 100, 100, 0.4);
+  color: #ff6b6b;
+}
+
+/* ── Table ── */
+.fga-admin-table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.fga-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.fga-admin-table thead {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.fga-admin-table th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+}
+
+.fga-admin-table tbody tr {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background 0.2s ease;
+}
+
+.fga-admin-table tbody tr:hover {
+  background: rgba(249, 146, 28, 0.03);
+}
+
+.fga-admin-table td {
+  padding: 0.75rem 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  vertical-align: middle;
+}
+
+.fga-table-event-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 160px;
+}
+
+.fga-table-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fga-table-name {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: #fff;
+}
+
+.fga-table-sub {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.35);
+  margin-top: 2px;
+}
+
+.fga-table-date {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+}
+
+.fga-table-empty {
+  padding: 3rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.25);
+  font-style: italic;
+}
+
+/* ── Action buttons ── */
+.fga-table-actions {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.fga-tbl-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.fga-tbl-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.fga-tbl-btn.edit:hover:not(:disabled) {
+  background: rgba(249, 146, 28, 0.12);
+  border-color: rgba(249, 146, 28, 0.3);
+}
+
+.fga-tbl-btn.delete:hover:not(:disabled) {
+  background: rgba(255, 70, 70, 0.1);
+  border-color: rgba(255, 70, 70, 0.3);
+}
+
+/* ── Status badge ── */
+.fga-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  cursor: default;
+  transition: all 0.2s ease;
+}
+
+.fga-status-badge.active {
+  background: rgba(46, 213, 115, 0.1);
+  border-color: rgba(46, 213, 115, 0.3);
+  color: #2ed573;
+}
+
+.fga-status-badge.inactive {
+  background: rgba(255, 70, 70, 0.1);
+  border-color: rgba(255, 70, 70, 0.3);
+  color: #ff6b6b;
+}
+
+.fga-status-badge.clickable {
+  cursor: pointer;
+}
+
+.fga-status-badge.clickable:hover {
+  filter: brightness(1.3);
+  transform: scale(1.05);
+}
+
+/* ── Role badge ── */
+.fga-role-badge {
+  display: inline-flex;
+  padding: 0.2rem 0.55rem;
+  border-radius: 20px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.fga-role-badge.admin {
+  background: rgba(249, 146, 28, 0.1);
+  border-color: rgba(249, 146, 28, 0.35);
+  color: #f9921c;
+}
+
+/* ── Category chip ── */
+.fga-cat-chip {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  background: rgba(249, 146, 28, 0.07);
+  border: 1px solid rgba(249, 146, 28, 0.15);
+  border-radius: 6px;
+  font-size: 0.65rem;
+  color: rgba(249, 146, 28, 0.8);
+  white-space: nowrap;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Tags ── */
+.fga-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.fga-tag {
+  padding: 0.12rem 0.4rem;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 5px;
+  font-size: 0.6rem;
+  color: #38bdf8;
+  white-space: nowrap;
+}
+
+/* ── Category list ── */
+.fga-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fga-cat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.fga-cat-item:hover:not(.fga-cat-readonly) {
+  border-color: rgba(249, 146, 28, 0.2);
+}
+
+.fga-cat-readonly {
+  opacity: 0.55;
+}
+
+.fga-cat-emoji {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  width: 28px;
+  text-align: center;
+}
+
+.fga-cat-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fga-cat-name {
+  display: block;
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: #fff;
+}
+
+.fga-cat-desc {
+  display: block;
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.35);
+  margin-top: 2px;
+}
+
+.fga-cat-meta {
+  display: block;
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.2);
+  margin-top: 2px;
+}
+
+/* ── Loading / empty states ── */
+.fga-admin-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 3rem 2rem;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.8rem;
+}
+
+.fga-admin-empty-note {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.3);
+  font-style: italic;
+  padding: 1rem 0;
+}
+
+/* ── Sync UI ── */
+.fga-sync-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  background: rgba(249, 146, 28, 0.05);
+  border: 1px solid rgba(249, 146, 28, 0.2);
+  border-radius: 14px;
+  padding: 1.4rem 1.6rem;
+  margin-top: 0.5rem;
+}
+
+.fga-sync-callout-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.fga-sync-callout-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fga-sync-callout-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1rem;
+  color: #fff;
+  margin: 0;
+}
+
+.fga-sync-callout-desc {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.fga-sync-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(249, 146, 28, 0.07);
+  border: 1px solid rgba(249, 146, 28, 0.25);
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  color: rgba(249, 146, 28, 0.9);
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+}
+
+.fga-sync-banner-btn {
+  padding: 0.4rem 0.9rem;
+  background: rgba(249, 146, 28, 0.15);
+  border: 1px solid rgba(249, 146, 28, 0.35);
+  border-radius: 20px;
+  color: #f9921c;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fga-sync-banner-btn:hover:not(:disabled) {
+  background: rgba(249, 146, 28, 0.25);
+}
+
+.fga-sync-banner-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fga-sync-btn {
+  padding: 0.6rem 1rem;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 8px;
+  color: #38bdf8;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.fga-sync-btn:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.45);
+  transform: translateY(-1px);
+}
+
+.fga-sync-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Responsive ── */
+@media (max-width: 800px) {
+  .fga-admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fga-admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fgd-panel.fgd-admin-mode {
+    max-width: 100%;
+  }
+
+  .fga-admin-subnav {
+    padding: 0.8rem 1rem 0;
+  }
+
+  .fga-admin-body {
+    padding: 1rem 1rem 2rem;
+  }
+}
+
+

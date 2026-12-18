@@ -1,0 +1,28 @@
+.poster-card {
+  transition: transform 0.2s;
+}
+
+.poster-card:hover {
+  transform: scale(1.03);
+}
+
+.poster-card .poster-container {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.poster-info {
+  padding-top: 10px;
+}
+
+.poster-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+  line-height: 1.3;
+}
+
+.poster-year {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}

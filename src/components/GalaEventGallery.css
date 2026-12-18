@@ -1,0 +1,225 @@
+.gala-gallery-section {
+  position: relative;
+  width: 100%;
+  padding: 80px 0;
+  overflow: hidden;
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gala-gallery-container {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 480px;
+  gap: 20px;
+}
+
+/* Grid View Styles */
+.past-events-grid-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 40px;
+  width: 100%;
+}
+
+.gala-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  height: 450px;
+  width: 100%;
+}
+
+.gala-card:hover {
+  border-color: var(--accent-primary);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--accent-glow);
+}
+
+.gala-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gala-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: white;
+}
+
+.gala-card-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 0 0 10px 0;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.gala-card-desc {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Focused Gallery System */
+.gala-cinematic-view {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Focused Card Positioning */
+.gala-card.focused {
+  width: 700px;
+  height: 400px;
+  z-index: 50;
+  transform: scale(1.1);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 40px var(--accent-glow);
+  border-color: var(--accent-primary);
+}
+
+.gala-card.side {
+  width: 280px;
+  height: 160px;
+  opacity: 0.3;
+  filter: blur(2px) grayscale(0.5);
+  z-index: 10;
+  transform: scale(0.9);
+}
+
+/* Background Dim Overlay */
+.gallery-dim-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 5;
+  cursor: pointer;
+}
+
+/* Content Reveal Section */
+.gala-content-reveal {
+  width: 100%;
+  max-width: 800px;
+  margin-top: 40px;
+  text-align: center;
+  color: white;
+  z-index: 10;
+  background: rgba(10, 10, 10, 0.4);
+  backdrop-filter: blur(15px);
+  padding: 40px;
+  border-radius: 30px;
+  border: 1px solid var(--glass-border);
+}
+
+.reveal-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 20px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.reveal-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  list-style: none;
+  padding: 0;
+}
+
+.highlight-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: var(--accent-primary);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.highlight-item::before {
+  content: "✦";
+  font-size: 0.7rem;
+}
+
+.reveal-description {
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.back-btn {
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px var(--accent-glow);
+  background: var(--clr-gold-dark);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1024px) {
+  .gala-card.focused {
+    width: 90%;
+    height: 300px;
+  }
+  .gala-card.side {
+    display: none; /* Hide sides on smaller screens for cleaner focus */
+  }
+}
+
+@media (max-width: 768px) {
+  .past-events-grid-view {
+    grid-template-columns: 1fr;
+  }
+  .gala-card {
+    height: 350px;
+  }
+  .reveal-title {
+    font-size: 1.8rem;
+  }
+  .gala-content-reveal {
+    padding: 24px;
+    margin: 20px;
+    width: auto;
+  }
+}

@@ -1,0 +1,64 @@
+/* Cinemates Design System */
+:root {
+  /* Logo Color Palette */
+  --accent-red: #ff2d2d;
+  --accent-blue: #124b99;
+  
+  --bg-dark: #040404;
+  --bg-surface: rgba(12, 12, 12, 0.8);
+  --bg-card: rgba(20, 20, 20, 0.4);
+  
+  --accent-primary: var(--accent-red);
+  --accent-secondary: var(--accent-blue);
+  
+  --accent-glow: rgba(255, 45, 45, 0.2);
+  --accent-glow-blue: rgba(18, 75, 153, 0.3);
+  
+  --text-main: #fcfcfc;
+  --text-dim: #a1a1aa;
+  --text-muted: #626262;
+  
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-shadow: 0 10px 40px -10px rgba(0,0,0,0.8);
+  
+  --transition-smooth: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 20px;
+  transition: var(--transition-smooth);
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.9), 0 0 20px var(--accent-glow);
+  transform: translateY(-4px);
+}
+
+.neon-text {
+  color: var(--accent-primary);
+  text-shadow: 0 0 15px var(--accent-glow);
+}
+
+.doodle-bg {
+  opacity: 0.1;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  filter: grayscale(1);
+}
+
+.intro-fade {
+  animation: fadeIn 1.2s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
